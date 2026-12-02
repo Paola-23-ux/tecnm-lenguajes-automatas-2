@@ -154,4 +154,41 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion29.md
 > son filas distintas del arreglo. Con eso compiló limpio y salió 6/6.
 
 ---
+
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion29_c.c artesano_sesion29_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 29 - Eliminacion de codigo inalcanzable ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] tras GOTO: nuevo tamano            esperado: 4            obtenido: 4            OK
+[ 2] tras GOTO: etiqueta viva           esperado: L1:          obtenido: L1:          OK
+[ 3] tras RETURN: nuevo tamano          esperado: 4            obtenido: 4            OK
+[ 4] tras RETURN: etiqueta viva         esperado: L5:          obtenido: L5:          OK
+[ 5] sin codigo muerto                  esperado: 3            obtenido: 3            OK
+[ 6] lista vacia                        esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion29.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion29_c.c ia_sesion29_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 29 - Eliminacion de codigo inalcanzable ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] tras GOTO: nuevo tamano            esperado: 4            obtenido: 4            OK
+[ 2] tras GOTO: etiqueta viva           esperado: L1:          obtenido: L1:          OK
+[ 3] tras RETURN: nuevo tamano          esperado: 4            obtenido: 4            OK
+[ 4] tras RETURN: etiqueta viva         esperado: L5:          obtenido: L5:          OK
+[ 5] sin codigo muerto                  esperado: 3            obtenido: 3            OK
+[ 6] lista vacia                        esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion29.md
+```
+
+---
 **Firma digital:** Paola-23-ux
