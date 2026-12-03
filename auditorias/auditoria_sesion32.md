@@ -144,4 +144,41 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion32.md
 > `"ninguno"`.
 
 ---
+
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion32_c.c artesano_sesion32_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 32 - Asignador directo de temporales a registros ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] slot_temporal("t0")                esperado: -8           obtenido: -8           OK
+[ 2] slot_temporal("t7")                esperado: -64          obtenido: -64          OK
+[ 3] slot_temporal("x")                 esperado: 0            obtenido: 0            OK
+[ 4] registro_de_trabajo(0)             esperado: %rax         obtenido: %rax         OK
+[ 5] registro_de_trabajo(3)             esperado: %r11         obtenido: %r11         OK
+[ 6] registro_de_trabajo(4)             esperado: ninguno      obtenido: ninguno      OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion32.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion32_c.c ia_sesion32_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 32 - Asignador directo de temporales a registros ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] slot_temporal("t0")                esperado: -8           obtenido: -8           OK
+[ 2] slot_temporal("t7")                esperado: -64          obtenido: -64          OK
+[ 3] slot_temporal("x")                 esperado: 0            obtenido: 0            OK
+[ 4] registro_de_trabajo(0)             esperado: %rax         obtenido: %rax         OK
+[ 5] registro_de_trabajo(3)             esperado: %r11         obtenido: %r11         OK
+[ 6] registro_de_trabajo(4)             esperado: ninguno      obtenido: ninguno      OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion32.md
+```
+
+---
 **Firma digital:** Paola-23-ux

@@ -147,4 +147,41 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion33.md
 > `victima_desalojo`.
 
 ---
+
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion33_c.c artesano_sesion33_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 33 - Manejo de pila ante agotamiento de registros ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] ranuras_derrame(12, 8)             esperado: 4            obtenido: 4            OK
+[ 2] ranuras_derrame(10, 8)             esperado: 2            obtenido: 2            OK
+[ 3] ranuras_derrame(3, 8)              esperado: 0            obtenido: 0            OK
+[ 4] victima_desalojo({1,9,4}, 3)       esperado: 1            obtenido: 1            OK
+[ 5] victima_desalojo({2,2,2}, 3)       esperado: 0            obtenido: 0            OK
+[ 6] victima_desalojo(NULL, 0)          esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion33.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion33_c.c ia_sesion33_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 33 - Manejo de pila ante agotamiento de registros ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] ranuras_derrame(12, 8)             esperado: 4            obtenido: 4            OK
+[ 2] ranuras_derrame(10, 8)             esperado: 2            obtenido: 2            OK
+[ 3] ranuras_derrame(3, 8)              esperado: 0            obtenido: 0            OK
+[ 4] victima_desalojo({1,9,4}, 3)       esperado: 1            obtenido: 1            OK
+[ 5] victima_desalojo({2,2,2}, 3)       esperado: 0            obtenido: 0            OK
+[ 6] victima_desalojo(NULL, 0)          esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion33.md
+```
+
+---
 **Firma digital:** Paola-23-ux

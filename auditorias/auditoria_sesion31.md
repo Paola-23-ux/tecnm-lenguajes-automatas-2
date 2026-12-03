@@ -167,4 +167,41 @@ TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion31.md
 > `addq`/`subq`/`imulq` y `nop` por defecto.
 
 ---
+
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion31_c.c artesano_sesion31_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 31 - Mapeo de TAC a instrucciones mov/add/sub ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] mnemonico('+')                     esperado: addq         obtenido: addq         OK
+[ 2] mnemonico('*')                     esperado: imulq        obtenido: imulq        OK
+[ 3] mnemonico('?')                     esperado: nop          obtenido: nop          OK
+[ 4] ejecutar_tac("t0 = 4 + 5")         esperado: 9            obtenido: 9            OK
+[ 5] ejecutar_tac("t1 = 10 - 25")       esperado: -15          obtenido: -15          OK
+[ 6] ejecutar_tac("t2 = 7 * 6")         esperado: 42           obtenido: 42           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion31.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion31_c.c ia_sesion31_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 31 - Mapeo de TAC a instrucciones mov/add/sub ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] mnemonico('+')                     esperado: addq         obtenido: addq         OK
+[ 2] mnemonico('*')                     esperado: imulq        obtenido: imulq        OK
+[ 3] mnemonico('?')                     esperado: nop          obtenido: nop          OK
+[ 4] ejecutar_tac("t0 = 4 + 5")         esperado: 9            obtenido: 9            OK
+[ 5] ejecutar_tac("t1 = 10 - 25")       esperado: -15          obtenido: -15          OK
+[ 6] ejecutar_tac("t2 = 7 * 6")         esperado: 42           obtenido: 42           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion31.md
+```
+
+---
 **Firma digital:** Paola-23-ux
