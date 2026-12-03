@@ -110,21 +110,6 @@ int victima_desalojo(const int *proximos, int n) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-### Salida literal del harness (6/6 OK)
-```text
-=== AUDITORIA SESION 33 - Manejo de pila ante agotamiento de registros ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] ranuras_derrame(12, 8)             esperado: 4            obtenido: 4            OK
-[ 2] ranuras_derrame(10, 8)             esperado: 2            obtenido: 2            OK
-[ 3] ranuras_derrame(3, 8)              esperado: 0            obtenido: 0            OK
-[ 4] victima_desalojo({1,9,4}, 3)       esperado: 1            obtenido: 1            OK
-[ 5] victima_desalojo({2,2,2}, 3)       esperado: 0            obtenido: 0            OK
-[ 6] victima_desalojo(NULL, 0)          esperado: -1           obtenido: -1           OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion33.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > La primera propuesta que me devolvió **desalojaba al valor con el próximo

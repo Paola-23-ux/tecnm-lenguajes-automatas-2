@@ -117,21 +117,6 @@ int eliminar_muerto(char lineas[][64], int n) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-### Salida literal del harness (6/6 OK)
-```text
-=== AUDITORIA SESION 29 - Eliminacion de codigo inalcanzable ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] tras GOTO: nuevo tamano            esperado: 4            obtenido: 4            OK
-[ 2] tras GOTO: etiqueta viva           esperado: L1:          obtenido: L1:          OK
-[ 3] tras RETURN: nuevo tamano          esperado: 4            obtenido: 4            OK
-[ 4] tras RETURN: etiqueta viva         esperado: L5:          obtenido: L5:          OK
-[ 5] sin codigo muerto                  esperado: 3            obtenido: 3            OK
-[ 6] lista vacia                        esperado: 0            obtenido: 0            OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion29.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > La primera propuesta que me devolvió **marcaba muerto hasta el final del

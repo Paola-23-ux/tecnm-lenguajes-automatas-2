@@ -132,21 +132,6 @@ long ejecutar_tac(const char *tac) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-### Salida literal del harness (6/6 OK)
-```text
-=== AUDITORIA SESION 31 - Mapeo de TAC a instrucciones mov/add/sub ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] mnemonico('+')                     esperado: addq         obtenido: addq         OK
-[ 2] mnemonico('*')                     esperado: imulq        obtenido: imulq        OK
-[ 3] mnemonico('?')                     esperado: nop          obtenido: nop          OK
-[ 4] ejecutar_tac("t0 = 4 + 5")         esperado: 9            obtenido: 9            OK
-[ 5] ejecutar_tac("t1 = 10 - 25")       esperado: -15          obtenido: -15          OK
-[ 6] ejecutar_tac("t2 = 7 * 6")         esperado: 42           obtenido: 42           OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion31.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > La primera propuesta que me devolvió usaba `sscanf` con `%d` para los

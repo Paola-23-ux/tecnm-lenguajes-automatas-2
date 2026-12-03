@@ -110,21 +110,6 @@ const char *registro_de_trabajo(int indice) {
 * [x] No existen accesos fuera de límites ni *Memory Leaks*.
 * [x] La complejidad teórica coincide con la implementada.
 
-### Salida literal del harness (6/6 OK)
-```text
-=== AUDITORIA SESION 32 - Asignador directo de temporales a registros ===
-Caso                               esperado:              obtenido:              resultado
-[ 1] slot_temporal("t0")                esperado: -8           obtenido: -8           OK
-[ 2] slot_temporal("t7")                esperado: -64          obtenido: -64          OK
-[ 3] slot_temporal("x")                 esperado: 0            obtenido: 0            OK
-[ 4] registro_de_trabajo(0)             esperado: %rax         obtenido: %rax         OK
-[ 5] registro_de_trabajo(3)             esperado: %r11         obtenido: %r11         OK
-[ 6] registro_de_trabajo(4)             esperado: ninguno      obtenido: ninguno      OK
-
-RESULTADO: 6/6 pruebas superadas
-TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion32.md
-```
-
 ### Reporte Crítico
 *¿Qué caso borde o problema omitió la IA y cómo lo solucionaste?*
 > La primera propuesta que me devolvió hacía `return -8 * (n + 1)` sin
