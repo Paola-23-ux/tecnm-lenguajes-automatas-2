@@ -132,6 +132,9 @@ generado durante esta conversación.
 
 - [Diseño](docs/diseno.md) y [optimización](docs/optimizacion.md).
 - [Guion de demo](docs/demo.md), [avances](docs/avances.md).
+- Guiones por integrante: [Hito 1](docs/guion-por-integrante-hito1.md),
+  [Hito 2](docs/guion-por-integrante-hito2.md),
+  [Hito 3](docs/guion-por-integrante-hito3.md).
 - Entregas: [Hito 1](docs/entrega_hito1.md), [Hito 2](docs/entrega_hito2.md),
   [Hito 3](docs/entrega_hito3.md), [Hito 4](docs/entrega_hito4.md).
 
