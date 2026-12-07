@@ -139,4 +139,40 @@ int en_pila(int total, int flotantes) {
 
 ---
 
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion35_c.c artesano_sesion35_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 35 - Mapeo a registros RDI, RSI, RDX, RCX, R8, R9 ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] registro_argumento(0, 'e')         esperado: %rdi         obtenido: %rdi         OK
+[ 2] registro_argumento(5, 'e')         esperado: %r9          obtenido: %r9          OK
+[ 3] registro_argumento(3, 'f')         esperado: %xmm3        obtenido: %xmm3        OK
+[ 4] registro_argumento(6, 'e')         esperado: pila         obtenido: pila         OK
+[ 5] en_pila(8, 0)                      esperado: 2            obtenido: 2            OK
+[ 6] en_pila(7, 3)                      esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion35.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion35_c.c ia_sesion35_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 35 - Mapeo a registros RDI, RSI, RDX, RCX, R8, R9 ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] registro_argumento(0, 'e')         esperado: %rdi         obtenido: %rdi         OK
+[ 2] registro_argumento(5, 'e')         esperado: %r9          obtenido: %r9          OK
+[ 3] registro_argumento(3, 'f')         esperado: %xmm3        obtenido: %xmm3        OK
+[ 4] registro_argumento(6, 'e')         esperado: pila         obtenido: pila         OK
+[ 5] en_pila(8, 0)                      esperado: 2            obtenido: 2            OK
+[ 6] en_pila(7, 3)                      esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion35.md
+```
+
+---
 **Firma digital:** Paola-23-ux
