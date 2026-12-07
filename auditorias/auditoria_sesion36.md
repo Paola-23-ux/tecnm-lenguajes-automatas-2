@@ -148,4 +148,40 @@ int evaluar_salto(const char *operador, long a, long b) {
 
 ---
 
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion36_c.c artesano_sesion36_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 36 - Instrucciones cmp, jmp y saltos condicionales ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] salto_para("<", 1)                 esperado: jl           obtenido: jl           OK
+[ 2] salto_para("<", 0)                 esperado: jb           obtenido: jb           OK
+[ 3] salto_para("==", 0)                esperado: je           obtenido: je           OK
+[ 4] evaluar_salto("<", 3, 5)           esperado: 1            obtenido: 1            OK
+[ 5] evaluar_salto(">=", 5, 5)          esperado: 1            obtenido: 1            OK
+[ 6] evaluar_salto("!=", 7, 7)          esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion36.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion36_c.c ia_sesion36_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 36 - Instrucciones cmp, jmp y saltos condicionales ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] salto_para("<", 1)                 esperado: jl           obtenido: jl           OK
+[ 2] salto_para("<", 0)                 esperado: jb           obtenido: jb           OK
+[ 3] salto_para("==", 0)                esperado: je           obtenido: je           OK
+[ 4] evaluar_salto("<", 3, 5)           esperado: 1            obtenido: 1            OK
+[ 5] evaluar_salto(">=", 5, 5)          esperado: 1            obtenido: 1            OK
+[ 6] evaluar_salto("!=", 7, 7)          esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion36.md
+```
+
+---
 **Firma digital:** Paola-23-ux
