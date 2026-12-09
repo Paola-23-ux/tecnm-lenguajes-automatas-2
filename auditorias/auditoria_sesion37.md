@@ -151,4 +151,41 @@ int emitir_funcion(const char *nombre, int retorno, char *salida, int cap) {
 
 ---
 
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion37_c.c artesano_sesion37_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 37 - Conexion de Frontend, TAC y Backend ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] emitir_funcion("main", 7)          esperado: 0            obtenido: 0            OK
+[ 2] salida .globl main                 esperado: 1            obtenido: 1            OK
+[ 3] salida pushq %rbp                  esperado: 1            obtenido: 1            OK
+[ 4] salida movq $7, %rax               esperado: 1            obtenido: 1            OK
+[ 5] emitir_funcion(NULL)               esperado: -1           obtenido: -1           OK
+[ 6] buffer de 16 bytes                 esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion37.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion37_c.c ia_sesion37_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 37 - Conexion de Frontend, TAC y Backend ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] emitir_funcion("main", 7)          esperado: 0            obtenido: 0            OK
+[ 2] salida .globl main                 esperado: 1            obtenido: 1            OK
+[ 3] salida pushq %rbp                  esperado: 1            obtenido: 1            OK
+[ 4] salida movq $7, %rax               esperado: 1            obtenido: 1            OK
+[ 5] emitir_funcion(NULL)               esperado: -1           obtenido: -1           OK
+[ 6] buffer de 16 bytes                 esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion37.md
+```
+
+---
+
 **Firma digital:** Paola-23-ux

@@ -158,4 +158,41 @@ int fugas_en_log(const char *log) {
 
 ---
 
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion39_c.c artesano_sesion39_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 39 - Inspeccion de tiempos y fugas de memoria ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] bloques_arena(1000, 32, 4096)      esperado: 8            obtenido: 8            OK
+[ 2] bloques_arena(10, 32, 1024)        esperado: 1            obtenido: 1            OK
+[ 3] bloques_arena(0, 32, 4096)         esperado: 0            obtenido: 0            OK
+[ 4] fugas_en_log("m f")                esperado: 0            obtenido: 0            OK
+[ 5] fugas_en_log("m m f")              esperado: 1            obtenido: 1            OK
+[ 6] fugas_en_log("f")                  esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion39.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion39_c.c ia_sesion39_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 39 - Inspeccion de tiempos y fugas de memoria ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] bloques_arena(1000, 32, 4096)      esperado: 8            obtenido: 8            OK
+[ 2] bloques_arena(10, 32, 1024)        esperado: 1            obtenido: 1            OK
+[ 3] bloques_arena(0, 32, 4096)         esperado: 0            obtenido: 0            OK
+[ 4] fugas_en_log("m f")                esperado: 0            obtenido: 0            OK
+[ 5] fugas_en_log("m m f")              esperado: 1            obtenido: 1            OK
+[ 6] fugas_en_log("f")                  esperado: -1           obtenido: -1           OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion39.md
+```
+
+---
+
 **Firma digital:** Paola-23-ux

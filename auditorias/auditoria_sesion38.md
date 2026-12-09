@@ -146,4 +146,41 @@ int simbolos_sin_resolver(const char *tabla) {
 
 ---
 
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion38_c.c artesano_sesion38_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 38 - Llamada a ensamblador as y enlazador gcc ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] codigo_salida(42)                  esperado: 42           obtenido: 42           OK
+[ 2] codigo_salida(256)                 esperado: 0            obtenido: 0            OK
+[ 3] codigo_salida(-1)                  esperado: 255          obtenido: 255          OK
+[ 4] simbolos_sin_resolver("printf:U malloc:U main:T") esperado: 2            obtenido: 2            OK
+[ 5] simbolos_sin_resolver("")          esperado: 0            obtenido: 0            OK
+[ 6] simbolos_sin_resolver("main:T")    esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion38.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion38_c.c ia_sesion38_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 38 - Llamada a ensamblador as y enlazador gcc ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] codigo_salida(42)                  esperado: 42           obtenido: 42           OK
+[ 2] codigo_salida(256)                 esperado: 0            obtenido: 0            OK
+[ 3] codigo_salida(-1)                  esperado: 255          obtenido: 255          OK
+[ 4] simbolos_sin_resolver("printf:U malloc:U main:T") esperado: 2            obtenido: 2            OK
+[ 5] simbolos_sin_resolver("")          esperado: 0            obtenido: 0            OK
+[ 6] simbolos_sin_resolver("main:T")    esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion38.md
+```
+
+---
+
 **Firma digital:** Paola-23-ux
