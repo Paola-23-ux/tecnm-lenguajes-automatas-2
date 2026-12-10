@@ -234,4 +234,41 @@ long ejecutar_programa(const char *fuente) {
 
 ---
 
+## 5. Corrida real desde Colab (evidencia)
+
+Ejecutado en Google Colab con `gcc -std=c11 -Wall -Wextra -Werror`, sin
+avisos ni errores de compilación.
+
+**Fase 1 — El Artesano** (`!gcc ... harness_sesion40_c.c artesano_sesion40_c.c -o test_artesano && ./test_artesano`):
+```text
+=== AUDITORIA SESION 40 - Compilador Modular Funcional Completo ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] x = 5; return x + 3                esperado: 8            obtenido: 8            OK
+[ 2] x = 2; y = x * 3; return y - 1     esperado: 5            obtenido: 5            OK
+[ 3] a = 4; b = a * a; return b         esperado: 16           obtenido: 16           OK
+[ 4] return 7                           esperado: 7            obtenido: 7            OK
+[ 5] x = 0; return x                    esperado: 0            obtenido: 0            OK
+[ 6] return z                           esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion40.md
+```
+
+**Fase 2 — El Científico** (`!gcc ... harness_sesion40_c.c ia_sesion40_c.c -o test_ia && ./test_ia`):
+```text
+=== AUDITORIA SESION 40 - Compilador Modular Funcional Completo ===
+Caso                               esperado:              obtenido:              resultado
+[ 1] x = 5; return x + 3                esperado: 8            obtenido: 8            OK
+[ 2] x = 2; y = x * 3; return y - 1     esperado: 5            obtenido: 5            OK
+[ 3] a = 4; b = a * a; return b         esperado: 16           obtenido: 16           OK
+[ 4] return 7                           esperado: 7            obtenido: 7            OK
+[ 5] x = 0; return x                    esperado: 0            obtenido: 0            OK
+[ 6] return z                           esperado: 0            obtenido: 0            OK
+
+RESULTADO: 6/6 pruebas superadas
+TODO EN VERDE. Documenta tu auditoria en auditorias/auditoria_sesion40.md
+```
+
+---
+
 **Firma digital:** Paola-23-ux
